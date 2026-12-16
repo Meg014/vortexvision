@@ -1,26 +1,150 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #050d1d;
+  --foreground: #f4f7ff;
+  --card: #0a172d;
+  --card-foreground: var(--foreground);
+  --popover: #0e1e36;
+  --popover-foreground: var(--foreground);
+  --primary: #1e54cf;
+  --primary-foreground: #fff;
+  --secondary: #102341;
+  --secondary-foreground: var(--foreground);
+  --muted: #12243e;
+  --muted-foreground: #aabbd3;
+  --accent: #10304b;
+  --accent-foreground: #a5f3fc;
+  --signal: #20d7ff;
+  --violet: #817aff;
+  --destructive: #ff9aab;
+  --border: #223b5c;
+  --input: #4c6b91;
+  --ring: var(--signal);
+  --radius: 0.75rem;
+  --line: 1px solid var(--border);
+  --space-unit: .25rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(2.5rem, 6vw, 5rem);
+  --type-display: clamp(2.85rem, 7vw, 6.2rem);
+  --type-heading: clamp(1.65rem, 3.2vw, 2.4rem);
+  --type-label: .6875rem;
+  --action-gradient: linear-gradient(115deg, #086581, var(--primary) 43%, #16368d);
+  --action-edge: #3788f8;
+  --duration-fast: 160ms;
+  --duration-standard: 260ms;
+  --ease-standard: cubic-bezier(.2, .8, .2, 1);
+  --elevation: 0 20px 50px rgb(0 5 18 / 38%);
+  --focus-glow: 0 0 24px rgb(23 168 255 / 20%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-signal: var(--signal);
+  --color-violet: var(--violet);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Geist", "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Century Gothic", "Aptos", "Geist", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Cascadia Mono", ui-monospace, monospace;
+  --spacing: var(--space-unit);
+  --radius-sm: calc(var(--radius) * .5);
+  --radius-md: calc(var(--radius) * .75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --shadow-elevation: var(--elevation);
+  --shadow-glow: var(--focus-glow);
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-standard);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background font-sans text-foreground antialiased; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  ::selection { color: var(--background); background: var(--signal); }
+}
+
+.vx-display {
+  font-family: var(--font-heading);
+  font-size: var(--type-display);
+  font-weight: 450;
+  line-height: 1.04;
+  letter-spacing: -.05em;
+}
+.vx-heading {
+  font-family: var(--font-heading);
+  font-size: var(--type-heading);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.vx-label {
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: .21em;
+  text-transform: uppercase;
+}
+.vx-grid {
+  background-image: radial-gradient(circle, #4782c669 .65px, transparent 1px);
+  background-size: 13px 13px;
+}
+.vx-intro {
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 83% 46%, #0e48864f, transparent 59%),
+    radial-gradient(ellipse at 14% 120%, #1e3b834d, transparent 59%),
+    linear-gradient(125deg, var(--background), var(--card));
+}
+.vx-intro > .vx-grid {
+  mask-image: linear-gradient(105deg, transparent 25%, black);
+}
+.vx-orbit {
+  background: conic-gradient(from 28deg, transparent, #267cff77, #2cdfffbb, transparent 37%, #5475ff80, transparent 67%, #24d5ffb0, transparent);
+  mask-image: repeating-radial-gradient(ellipse, transparent 0 24%, #000 25% 25.4%, transparent 26% 32%, #0008 33%, transparent 34% 100%);
+  transform: rotate(-26deg) scaleY(.72);
+}
+.vx-field {
+  background:
+    radial-gradient(ellipse at 52% 49%, #0b1d33, #09203d80 43%, transparent 73%),
+    radial-gradient(ellipse at 80% 100%, #0a356460, transparent 62%),
+    var(--background);
+}
+.vx-layout-example {
+  container-type: inline-size;
+}
+.vx-layout-example .vx-layout-cards { display: grid; gap: .65rem; }
+@container (min-width: 30rem) {
+  .vx-layout-example .vx-layout-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

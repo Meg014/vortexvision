@@ -1,0 +1,49 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 77% 49%, #0c3b694f, transparent 59%),
+    radial-gradient(ellipse at 0 100%, #11294e4d, transparent 47%),
+    var(--background);
+}
+
+.grid {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #5da4db52 1px, transparent 1px);
+  background-size: 17px 17px;
+  mask-image: radial-gradient(ellipse at 81% 54%, #000, transparent 66%);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.55rem, 6.35vw, 5.8rem);
+  font-weight: 450;
+  letter-spacing: -.065em;
+  line-height: 1.06;
+}
+
+.title span {
+  display: block;
+  color: #aeeaff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter, .portraitEntry {
+    animation: enter 420ms var(--ease-standard) both;
+  }
+
+  .portraitEntry {
+    animation-delay: 65ms;
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+  }
+}
